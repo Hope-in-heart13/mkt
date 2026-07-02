@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ Физика — Задание 1: Физические понятия и величины</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Orbitron:wght@400;700;900&display=swap');
+:root{
+  --bg:#ffffff;--bg2:#f8f5ff;--bg3:#f0ebff;
+  --violet:#7c3aed;--violet-light:#a78bfa;--violet-neon:#8b5cf6;
+  --neon-glow:#c4b5fd;--violet-dark:#5b21b6;
+  --text:#1e1b4b;--text2:#4c1d95;--text3:#6d28d9;
+  --border:#ddd6fe;--success:#059669;--error:#dc2626;
+  --card:#ffffff;
+  --shadow:0 4px 24px rgba(124,58,237,.13);
+  --shadow-neon:0 0 24px rgba(139,92,246,.35),0 2px 12px rgba(124,58,237,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#1e1b4b 0%,#3b0764 50%,#1e1b4b 100%);padding:36px 24px 28px;text-align:center;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(139,92,246,.45) 0%,transparent 65%);}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#a78bfa,#7c3aed,#a78bfa,transparent);box-shadow:0 0 18px rgba(167,139,250,.8);}
+.header-inner{position:relative;z-index:1;}
+.header-badge{display:inline-block;background:rgba(139,92,246,.25);border:1px solid rgba(167,139,250,.5);border-radius:20px;padding:4px 16px;font-size:12px;color:#c4b5fd;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(18px,4vw,34px);font-weight:900;color:#fff;text-shadow:0 0 30px rgba(167,139,250,.8),0 0 60px rgba(139,92,246,.4);letter-spacing:1px;margin-bottom:8px;}
+.header-sub{font-size:15px;color:#c4b5fd;margin-bottom:6px;}
+.author{font-size:13px;color:#a78bfa;font-weight:500;}
+
+/* TABS */
+.tabs{display:flex;background:#1e1b4b;border-bottom:2px solid rgba(139,92,246,.4);position:sticky;top:0;z-index:100;}
+.tab-btn{flex:1;padding:16px 10px;background:transparent;border:none;color:#a78bfa;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;border-bottom:3px solid transparent;letter-spacing:.5px;}
+.tab-btn:hover{color:#c4b5fd;background:rgba(139,92,246,.1);}
+.tab-btn.active{color:#fff;border-bottom-color:#8b5cf6;background:rgba(139,92,246,.18);box-shadow:0 0 20px rgba(139,92,246,.25) inset;}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.container{max-width:980px;margin:0 auto;padding:32px 16px;}
+
+/* SECTION TITLES */
+.section-title{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:700;color:var(--violet-dark);margin-bottom:22px;padding-bottom:12px;border-bottom:2px solid var(--border);position:relative;}
+.section-title::after{content:'';position:absolute;bottom:-2px;left:0;width:80px;height:2px;background:var(--violet-neon);box-shadow:0 0 10px rgba(139,92,246,.6);}
+.theory-intro{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-left:4px solid var(--violet-neon);border-radius:12px;padding:20px 24px;margin-bottom:32px;font-size:15px;color:var(--text);box-shadow:var(--shadow);}
+
+/* CATEGORY HEADER */
+.cat-header{display:flex;align-items:center;gap:12px;margin:36px 0 18px;padding:14px 20px;background:linear-gradient(135deg,#1e1b4b,#3b0764);border-radius:12px;color:#fff;box-shadow:var(--shadow-neon);}
+.cat-emoji{font-size:26px;}
+.cat-label{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;color:#c4b5fd;}
+.cat-name{font-size:16px;font-weight:700;color:#fff;}
+
+/* CONCEPT GRID */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:28px;}
+.concept-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px;transition:all .3s;position:relative;overflow:hidden;}
+.concept-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--violet-neon),var(--neon-glow));opacity:0;transition:opacity .3s;}
+.concept-card:hover{border-color:var(--violet-light);box-shadow:var(--shadow-neon);transform:translateY(-2px);}
+.concept-card:hover::before{opacity:1;}
+.concept-emoji{font-size:28px;margin-bottom:8px;display:block;}
+.concept-name{font-size:14px;font-weight:700;color:var(--violet-dark);margin-bottom:6px;}
+.concept-tag{display:inline-block;background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:var(--violet-dark);font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;margin-bottom:8px;border:1px solid #c4b5fd;}
+.concept-desc{font-size:13px;color:#374151;line-height:1.55;}
+.concept-examples{margin-top:8px;padding:8px 10px;background:#f5f3ff;border-radius:8px;font-size:12px;color:var(--text3);border-left:3px solid var(--violet-light);}
+
+/* BIG TABLES */
+.big-table-wrap{overflow-x:auto;margin-bottom:28px;}
+.big-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.big-table th{background:linear-gradient(135deg,#1e1b4b,#3b0764);color:#c4b5fd;padding:10px 14px;text-align:left;font-size:12px;letter-spacing:.5px;}
+.big-table td{padding:9px 14px;border-bottom:1px solid #ede9fe;vertical-align:top;}
+.big-table tr:nth-child(even) td{background:#faf5ff;}
+.big-table tr:hover td{background:#ede9fe;}
+.tag-violet{display:inline-block;background:#7c3aed;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.tag-blue{display:inline-block;background:#2563eb;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.tag-green{display:inline-block;background:#059669;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;}
+
+/* FILL BLANKS */
+.fill-section{background:linear-gradient(135deg,#faf5ff,#f3e8ff);border-radius:20px;padding:30px;margin-top:36px;border:2px solid #ddd6fe;box-shadow:var(--shadow);}
+.fill-title{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--violet-dark);margin-bottom:5px;}
+.fill-subtitle{font-size:13px;color:#6d28d9;margin-bottom:22px;}
+.fill-text{font-size:14.5px;line-height:2.3;color:var(--text);}
+.blank{display:inline-block;min-width:110px;border-bottom:2.5px solid var(--violet-neon);cursor:pointer;padding:2px 8px;border-radius:4px;transition:all .3s;color:transparent;user-select:none;background:#ede9fe;font-weight:600;font-size:13px;vertical-align:middle;text-align:center;}
+.blank:hover{background:var(--violet-neon);color:#fff;box-shadow:0 0 12px rgba(139,92,246,.5);transform:scale(1.04);}
+.blank.revealed{background:var(--violet-neon);color:#fff;box-shadow:0 0 12px rgba(139,92,246,.4);}
+.fill-para{margin-bottom:12px;}
+.reveal-all-btn{margin-top:22px;padding:11px 26px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 4px 14px rgba(124,58,237,.4);}
+.reveal-all-btn:hover{transform:translateY(-2px);box-shadow:0 0 20px rgba(139,92,246,.6);}
+.reset-btn{margin-top:22px;margin-left:10px;padding:11px 26px;background:transparent;color:var(--violet);border:2px solid var(--violet-light);border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;}
+.reset-btn:hover{background:#ede9fe;}
+
+/* TASKS */
+.score-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;padding:10px 20px;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(124,58,237,.4);margin-bottom:18px;}
+.progress-label{text-align:right;font-size:13px;color:var(--violet);font-weight:600;margin-bottom:6px;}
+.progress-bar-wrap{background:#ede9fe;border-radius:20px;height:8px;margin:0 0 28px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#a78bfa);border-radius:20px;transition:width .5s ease;box-shadow:0 0 10px rgba(139,92,246,.5);width:0%;}
+
+/* FILTER BTNS */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.filter-btn{padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:#fff;color:var(--violet-dark);font-size:12px;font-weight:600;cursor:pointer;transition:all .3s;}
+.filter-btn:hover,.filter-btn.active{background:var(--violet-neon);color:#fff;border-color:var(--violet-neon);box-shadow:0 0 10px rgba(139,92,246,.4);}
+
+.task-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:var(--shadow);transition:border-color .3s;}
+.task-card.correct{border-color:#6ee7b7;background:#f0fdf9;}
+.task-card.incorrect{border-color:#fca5a5;background:#fff5f5;}
+.task-num{display:inline-block;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:12px;letter-spacing:1px;box-shadow:0 2px 8px rgba(124,58,237,.35);}
+.task-type-badge{display:inline-block;margin-left:8px;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:#ede9fe;color:var(--violet-dark);border:1px solid #c4b5fd;}
+.task-instruction{font-size:13px;color:#6d28d9;margin-bottom:14px;font-style:italic;}
+.match-table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13.5px;}
+.match-table th{background:linear-gradient(135deg,#1e1b4b,#3b0764);color:#c4b5fd;padding:9px 13px;text-align:left;font-size:11.5px;letter-spacing:.5px;}
+.match-table th:first-child{border-radius:8px 0 0 0;}
+.match-table th:last-child{border-radius:0 8px 0 0;}
+.match-table td{padding:9px 13px;border-bottom:1px solid #ede9fe;vertical-align:top;}
+.match-table tr:last-child td{border-bottom:none;}
+.match-table tr:nth-child(even) td{background:#faf5ff;}
+.match-label{font-weight:700;color:var(--violet-dark);}
+.answer-section{margin-top:14px;}
+.answer-label{font-size:13px;font-weight:600;color:var(--violet-dark);margin-bottom:9px;}
+.answer-inputs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.answer-input-group{display:flex;align-items:center;gap:7px;}
+.answer-input-group span{font-weight:700;color:var(--violet-dark);font-size:14px;}
+.answer-input{width:58px;height:38px;text-align:center;border:2px solid var(--border);border-radius:8px;font-size:17px;font-weight:700;color:var(--violet-dark);background:#fff;outline:none;transition:border-color .3s,box-shadow .3s;}
+.answer-input:focus{border-color:var(--violet-neon);box-shadow:0 0 0 3px rgba(139,92,246,.2);}
+.answer-input.correct-input{border-color:#10b981;background:#ecfdf5;color:#065f46;}
+.answer-input.incorrect-input{border-color:#ef4444;background:#fef2f2;color:#991b1b;}
+.check-btn{padding:9px 22px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 3px 10px rgba(124,58,237,.35);}
+.check-btn:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(139,92,246,.5);}
+.check-btn:disabled{opacity:.6;cursor:default;transform:none;}
+.feedback{margin-top:10px;padding:11px 15px;border-radius:10px;font-size:13.5px;font-weight:600;display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:#ecfdf5;color:#065f46;border:1.5px solid #6ee7b7;}
+.feedback.fail{background:#fef2f2;color:#991b1b;border:1.5px solid #fca5a5;}
+
+/* NO-TASKS MSG */
+.no-tasks{text-align:center;padding:60px 20px;color:var(--violet-light);font-size:15px;}
+
+footer{background:#1e1b4b;color:#a78bfa;text-align:center;padding:20px;font-size:13px;border-top:2px solid rgba(139,92,246,.3);}
+footer a{color:#c4b5fd;text-decoration:none;font-weight:600;}
+footer a:hover{color:#fff;text-shadow:0 0 10px rgba(167,139,250,.8);}
+@media(max-width:600px){.concept-grid{grid-template-columns:1fr;}.fill-section{padding:18px;}.task-card{padding:15px;}.match-table{font-size:12px;}.filter-row{gap:6px;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-badge">ОГЭ · Физика · Задание 1</div>
+    <h1>🔭 Физические понятия и величины</h1>
+    <p class="header-sub">Интерактивный тренажёр для подготовки к ОГЭ по физике</p>
+    <p class="author">Автор проекта: Щербакова Надежда Юрьевна</p>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('theory',this)">📚 Теория и самопроверка</button>
+  <button class="tab-btn" onclick="showTab('tasks',this)">🎯 Задания ОГЭ</button>
+</div>
+
+<!-- ═══════════ TAB 1: THEORY ═══════════ -->
+<div id="tab-theory" class="tab-content active">
+<div class="container">
+
+  <div class="theory-intro">
+    <strong>💡 Задание 1 ОГЭ по физике</strong> — установить соответствие между понятиями и их примерами. Встречаются четыре типа заданий:<br>
+    <strong>①</strong> Физические понятия и их примеры &nbsp;
+    <strong>②</strong> Величины и единицы СИ &nbsp;
+    <strong>③</strong> Величины и приборы измерения &nbsp;
+    <strong>④</strong> Величины и их определения/формулы
+  </div>
+
+  <!-- ──── РАЗДЕЛ 1: ФИЗИЧЕСКИЕ ПОНЯТИЯ ──── -->
+  <div class="cat-header">
+    <span class="cat-emoji">🧩</span>
+    <div>
+      <div class="cat-label">РАЗДЕЛ 1</div>
+      <div class="cat-name">Физические понятия: явление · величина · единица · прибор</div>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+
+    <div class="concept-card">
+      <span class="concept-emoji">🌀</span>
+      <div class="concept-name">Физическое явление</div>
+      <div class="concept-tag">ЧТО ПРОИСХОДИТ</div>
+      <p class="concept-desc">Изменение, происходящее с физическим телом или в пространстве, которое можно наблюдать или зафиксировать.</p>
+      <div class="concept-examples">⚡ Примеры: механическое движение, тяготение, трение, деформация, электризация, испарение, конвекция, дисперсия, отражение света, взаимодействие зарядов</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-emoji">📐</span>
+      <div class="concept-name">Физическая величина</div>
+      <div class="concept-tag">ЧТО ИЗМЕРЯЕМ</div>
+      <p class="concept-desc">Характеристика тела или явления, которую можно измерить и выразить числом с единицей.</p>
+      <div class="concept-examples">📏 Примеры: скорость, сила, масса, давление, энергия, ток, напряжение, заряд, сопротивление, мощность, длина волны, частота, ускорение, плотность, температура</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-emoji">📏</span>
+      <div class="concept-name">Единица физической величины</div>
+      <div class="concept-tag">В ЧЁМ ИЗМЕРЯЕМ</div>
+      <p class="concept-desc">Эталонное значение физической величины, принятое для сравнения при измерении. Единицы СИ — международная система.</p>
+      <div class="concept-examples">🔢 Примеры: ньютон (Н), ватт (Вт), ом (Ом), ампер (А), вольт (В), джоуль (Дж), кулон (Кл), герц (Гц), гектопаскаль, диоптрия, литр, нанометр, миллиметр, минута, килограмм</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-emoji">🔬</span>
+      <div class="concept-name">Прибор для измерения</div>
+      <div class="concept-tag">ЧЕМ ИЗМЕРЯЕМ</div>
+      <p class="concept-desc">Устройство, предназначенное для количественного измерения физической величины с помощью шкалы или цифрового дисплея.</p>
+      <div class="concept-examples">🛠 Примеры: амперметр, вольтметр, термометр, барометр, манометр, динамометр, весы, мензурка, психрометр, секундомер, дозиметр, гальванометр, электрометр, линейка, лупа</div>
+    </div>
+
+  </div>
+
+  <!-- ПАМЯТКА: ЧТО НЕ ЧТО -->
+  <div style="background:#fff;border:1.5px solid #ddd6fe;border-radius:14px;padding:20px 24px;margin-bottom:28px;box-shadow:var(--shadow);">
+    <div style="font-weight:700;color:var(--violet-dark);font-size:15px;margin-bottom:14px;">⚠️ Частые ошибки — запомни!</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;font-size:13px;">
+      <div style="padding:10px;background:#fef2f2;border-radius:10px;border-left:3px solid #ef4444;">
+        <strong>❌ «Траектория»</strong> — это <em>не</em> физическая величина!<br>Это геометрическая линия (понятие).
+      </div>
+      <div style="padding:10px;background:#fef2f2;border-radius:10px;border-left:3px solid #ef4444;">
+        <strong>❌ «Невесомость»</strong> — это <em>не</em> величина, не единица!<br>Это физическое явление.
+      </div>
+      <div style="padding:10px;background:#fef2f2;border-radius:10px;border-left:3px solid #ef4444;">
+        <strong>❌ «Механическое движение»</strong> — это явление, <em>не</em> величина.
+      </div>
+      <div style="padding:10px;background:#ecfdf5;border-radius:10px;border-left:3px solid #10b981;">
+        <strong>✅ «Скорость»</strong> — физическая величина.<br>«м/с» — её единица.
+      </div>
+      <div style="padding:10px;background:#ecfdf5;border-radius:10px;border-left:3px solid #10b981;">
+        <strong>✅ «Литр»</strong> — единица объёма.<br>«Мензурка» — прибор для объёма.
+      </div>
+      <div style="padding:10px;background:#ecfdf5;border-radius:10px;border-left:3px solid #10b981;">
+        <strong>✅ «Диоптрия»</strong> — единица оптической силы.<br>«Лупа/микроскоп» — оптический прибор.
+      </div>
+    </div>
+  </div>
+
+  <!-- ──── РАЗДЕЛ 2: ВЕЛИЧИНЫ И ЕДИНИЦЫ СИ ──── -->
+  <div class="cat-header">
+    <span class="cat-emoji">📊</span>
+    <div>
+      <div class="cat-label">РАЗДЕЛ 2</div>
+      <div class="cat-name">Физические величины и их единицы СИ</div>
+    </div>
+  </div>
+
+  <div class="big-table-wrap">
+    <table class="big-table">
+      <thead>
+        <tr>
+          <th>Физическая величина</th>
+          <th>Единица СИ</th>
+          <th>Обозн.</th>
+          <th>Раздел физики</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Длина / перемещение / траектория</td><td>метр</td><td>м</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Масса</td><td>килограмм</td><td>кг</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Время / период</td><td>секунда</td><td>с</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Скорость</td><td>метр в секунду</td><td>м/с</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Ускорение</td><td>метр на секунду в квадрате</td><td>м/с²</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Сила (любая: тяжести, тяги, трения)</td><td>ньютон</td><td>Н</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Давление (атмосферное, гидростатическое)</td><td>паскаль</td><td>Па</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Объём</td><td>кубический метр</td><td>м³</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Плотность</td><td>кг на кубический метр</td><td>кг/м³</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Импульс тела</td><td>килограмм·метр/секунда</td><td>кг·м/с</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Момент силы</td><td>ньютон·метр</td><td>Н·м</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Работа / кинетическая и потенциальная энергия</td><td>джоуль</td><td>Дж</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Мощность (механическая)</td><td>ватт</td><td>Вт</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Жёсткость (коэффициент упругости)</td><td>ньютон/метр</td><td>Н/м</td><td><span class="tag-violet">Механика</span></td></tr>
+        <tr><td>Температура</td><td>кельвин (на практике — °C)</td><td>К</td><td><span class="tag-green">Тепло</span></td></tr>
+        <tr><td>Количество теплоты / внутренняя энергия</td><td>джоуль</td><td>Дж</td><td><span class="tag-green">Тепло</span></td></tr>
+        <tr><td>Удельная теплоёмкость</td><td>Дж/(кг·°С)</td><td>Дж/(кг·°С)</td><td><span class="tag-green">Тепло</span></td></tr>
+        <tr><td>Удельная теплота плавления / сгорания / испарения / конденсации</td><td>Дж/кг</td><td>Дж/кг</td><td><span class="tag-green">Тепло</span></td></tr>
+        <tr><td>Частота колебаний / волны</td><td>герц</td><td>Гц</td><td><span class="tag-green">Колебания</span></td></tr>
+        <tr><td>Длина волны</td><td>метр (нм для света)</td><td>м</td><td><span class="tag-green">Волны</span></td></tr>
+        <tr><td>Оптическая сила линзы</td><td>диоптрия</td><td>дптр</td><td><span class="tag-green">Оптика</span></td></tr>
+        <tr><td>Сила электрического тока</td><td>ампер</td><td>А</td><td><span class="tag-blue">Электро</span></td></tr>
+        <tr><td>Электрическое напряжение</td><td>вольт</td><td>В</td><td><span class="tag-blue">Электро</span></td></tr>
+        <tr><td>Электрическое сопротивление</td><td>ом</td><td>Ом</td><td><span class="tag-blue">Электро</span></td></tr>
+        <tr><td>Удельное сопротивление</td><td>ом·метр</td><td>Ом·м</td><td><span class="tag-blue">Электро</span></td></tr>
+        <tr><td>Электрический заряд</td><td>кулон</td><td>Кл</td><td><span class="tag-blue">Электро</span></td></tr>
+        <tr><td>Электрическая мощность / работа тока</td><td>ватт / джоуль</td><td>Вт / Дж</td><td><span class="tag-blue">Электро</span></td></tr>
+        <tr><td>Доза излучения</td><td>зиверт / грей</td><td>Зв / Гр</td><td><span class="tag-blue">Ядерная</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ──── РАЗДЕЛ 3: ПРИБОРЫ ──── -->
+  <div class="cat-header">
+    <span class="cat-emoji">🔧</span>
+    <div>
+      <div class="cat-label">РАЗДЕЛ 3</div>
+      <div class="cat-name">Приборы и что они измеряют</div>
+    </div>
+  </div>
+
+  <div class="big-table-wrap">
+    <table class="big-table">
+      <thead>
+        <tr>
+          <th>Прибор</th>
+          <th>Что измеряет</th>
+          <th>Единица</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>🌡️ Термометр (жидкостный)</td><td>Температура тела / жидкости / воздуха</td><td>°C / К</td></tr>
+        <tr><td>😅 Психрометр</td><td>Относительная влажность воздуха</td><td>%</td></tr>
+        <tr><td>🌬️ Барометр (ртутный / анероид)</td><td>Атмосферное давление</td><td>Па / мм рт. ст. / гПа</td></tr>
+        <tr><td>📊 Манометр (жидкостный / U-образный)</td><td>Избыточное давление газа / жидкости</td><td>Па</td></tr>
+        <tr><td>🗻 Высотомер (барометрический)</td><td>Высота над уровнем моря (через давление)</td><td>м</td></tr>
+        <tr><td>🔩 Динамометр (пружинный)</td><td>Сила (тяги, тяжести, упругости)</td><td>Н</td></tr>
+        <tr><td>⚖️ Весы рычажные / электронные</td><td>Масса тела</td><td>кг / г</td></tr>
+        <tr><td>🧪 Мензурка (измерительный цилиндр)</td><td>Объём жидкости</td><td>мл / л / м³</td></tr>
+        <tr><td>⏱️ Секундомер</td><td>Промежуток времени / период</td><td>с / мин</td></tr>
+        <tr><td>📏 Линейка / рулетка</td><td>Длина / перемещение</td><td>м / мм</td></tr>
+        <tr><td>📡 Амперметр</td><td>Сила электрического тока</td><td>А / мА</td></tr>
+        <tr><td>🔋 Вольтметр</td><td>Электрическое напряжение</td><td>В</td></tr>
+        <tr><td>🎛️ Омметр</td><td>Электрическое сопротивление</td><td>Ом</td></tr>
+        <tr><td>💡 Ваттметр</td><td>Электрическая мощность</td><td>Вт</td></tr>
+        <tr><td>⚡ Электрометр</td><td>Электрический заряд / напряжение</td><td>Кл / В</td></tr>
+        <tr><td>🧲 Гальванометр (демонстрационный)</td><td>Малая сила тока / напряжение</td><td>мА / мкА</td></tr>
+        <tr><td>☢️ Дозиметр (радиометр)</td><td>Доза / мощность дозы ионизирующего излучения</td><td>Зв / мкЗв/ч</td></tr>
+        <tr><td>🔭 Спектроскоп / спектрограф</td><td>Длина волны / частота света</td><td>нм / Гц</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ──── РАЗДЕЛ 4: ОПРЕДЕЛЕНИЯ ВЕЛИЧИН ──── -->
+  <div class="cat-header">
+    <span class="cat-emoji">📖</span>
+    <div>
+      <div class="cat-label">РАЗДЕЛ 4</div>
+      <div class="cat-name">Определения физических величин (формулы и смысл)</div>
+    </div>
+  </div>
+
+  <div class="big-table-wrap">
+    <table class="big-table">
+      <thead>
+        <tr>
+          <th>Величина</th>
+          <th>Определение / формула</th>
+          <th>Пояснение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Скорость (v)</strong></td><td>v = s/t</td><td>Путь, пройденный за единицу времени</td></tr>
+        <tr><td><strong>Ускорение (a)</strong></td><td>a = Δv/t</td><td>Изменение скорости за единицу времени</td></tr>
+        <tr><td><strong>Масса (m)</strong></td><td>F = ma → m = F/a</td><td>Мера инертности тела; не зависит от места</td></tr>
+        <tr><td><strong>Плотность (ρ)</strong></td><td>ρ = m/V</td><td>Масса вещества в единице объёма</td></tr>
+        <tr><td><strong>Жёсткость (k)</strong></td><td>F = k·x → k = F/x</td><td>Сила упругости на единицу деформации</td></tr>
+        <tr><td><strong>Перемещение (s)</strong></td><td>Вектор из начальной точки в конечную</td><td>В отличие от пути — не длина траектории</td></tr>
+        <tr><td><strong>Импульс тела (p)</strong></td><td>p = m·v</td><td>Произведение массы на скорость (вектор)</td></tr>
+        <tr><td><strong>Момент силы (M)</strong></td><td>M = F·l</td><td>Произведение силы на её плечо</td></tr>
+        <tr><td><strong>Работа силы (A)</strong></td><td>A = F·s·cosα</td><td>Произведение силы на перемещение</td></tr>
+        <tr><td><strong>Мощность (P)</strong></td><td>P = A/t = F·v</td><td>Работа за единицу времени</td></tr>
+        <tr><td><strong>Кинетическая энергия (Eк)</strong></td><td>Eк = mv²/2</td><td>Энергия движущегося тела</td></tr>
+        <tr><td><strong>Внутренняя энергия (U)</strong></td><td>Сумма кинет. и потенц. энергий молекул</td><td>Зависит от температуры и агрегатного состояния</td></tr>
+        <tr><td><strong>Кол-во теплоты (Q)</strong></td><td>Q = cm·Δt (нагрев) / Q = λm (плавление)</td><td>Энергия, переданная телу теплопроводностью</td></tr>
+        <tr><td><strong>Уд. теплоёмкость (c)</strong></td><td>c = Q/(m·Δt)</td><td>Q для нагрева 1 кг вещества на 1°С</td></tr>
+        <tr><td><strong>Уд. теплота плавления (λ)</strong></td><td>λ = Q/m</td><td>Q для плавления 1 кг без изм. температуры</td></tr>
+        <tr><td><strong>Уд. теплота сгорания (q)</strong></td><td>q = Q/m</td><td>Q при полном сгорании 1 кг топлива</td></tr>
+        <tr><td><strong>Относительная влажность (φ)</strong></td><td>φ = ρ/ρ₀ · 100%</td><td>Отношение плотности пара к насыщенному</td></tr>
+        <tr><td><strong>Сила тока (I)</strong></td><td>I = q/t</td><td>Заряд, прошедший через сечение за 1 с</td></tr>
+        <tr><td><strong>Напряжение (U)</strong></td><td>U = A/q</td><td>Работа по переносу единичного заряда</td></tr>
+        <tr><td><strong>Сопротивление (R)</strong></td><td>R = U/I = ρl/S</td><td>Отношение напряжения к силе тока</td></tr>
+        <tr><td><strong>Работа тока (A)</strong></td><td>A = U·I·t = I²·R·t</td><td>Электрическая энергия, преобразованная за время t</td></tr>
+        <tr><td><strong>Мощность тока (P)</strong></td><td>P = U·I = I²·R</td><td>Работа тока за единицу времени</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ──── САМОПРОВЕРКА ──── -->
+  <div class="fill-section">
+    <div class="fill-title">✏️ Самопроверка — нажми на пропуск!</div>
+    <div class="fill-subtitle">Попробуй вспомнить ответ, затем нажми на поле, чтобы его проверить.</div>
+    <div class="fill-text">
+
+      <div class="fill-para">🧩 <strong>Механическое движение</strong> — это физическое <span class="blank" data-ans="явление" onclick="revealBlank(this)">________</span>, потому что это <span class="blank" data-ans="изменение положения тела" onclick="revealBlank(this)">____________________</span> в пространстве.</div>
+
+      <div class="fill-para">📐 <strong>Скорость</strong> — это физическая <span class="blank" data-ans="величина" onclick="revealBlank(this)">________</span>, её единица в СИ — <span class="blank" data-ans="м/с" onclick="revealBlank(this)">_____</span>.</div>
+
+      <div class="fill-para">📏 <strong>Ньютон (Н)</strong> — это единица физической <span class="blank" data-ans="величины" onclick="revealBlank(this)">________</span> «<span class="blank" data-ans="сила" onclick="revealBlank(this)">_____</span>».</div>
+
+      <div class="fill-para">🔬 <strong>Мензурка</strong> — это прибор для измерения <span class="blank" data-ans="объёма жидкости" onclick="revealBlank(this)">______________</span>. Другое название — <span class="blank" data-ans="измерительный цилиндр" onclick="revealBlank(this)">____________________</span>.</div>
+
+      <div class="fill-para">⚡ <strong>Ампер (А)</strong> — единица измерения <span class="blank" data-ans="силы электрического тока" onclick="revealBlank(this)">______________________</span>. Измеряется <span class="blank" data-ans="амперметром" onclick="revealBlank(this)">___________</span>.</div>
+
+      <div class="fill-para">🌬️ <strong>Барометр</strong> измеряет <span class="blank" data-ans="атмосферное давление" onclick="revealBlank(this)">___________________</span>. Единица: <span class="blank" data-ans="паскаль / гектопаскаль" onclick="revealBlank(this)">______________________</span>.</div>
+
+      <div class="fill-para">😅 <strong>Психрометр</strong> измеряет <span class="blank" data-ans="относительную влажность воздуха" onclick="revealBlank(this)">_____________________________</span>.</div>
+
+      <div class="fill-para">☢️ <strong>Дозиметр</strong> — прибор для измерения <span class="blank" data-ans="дозы ионизирующего излучения" onclick="revealBlank(this)">___________________________</span>. Единица: <span class="blank" data-ans="зиверт (Зв)" onclick="revealBlank(this)">___________</span>.</div>
+
+      <div class="fill-para">🔩 <strong>Динамометр</strong> измеряет <span class="blank" data-ans="силу" onclick="revealBlank(this)">_____</span>. Основан на <span class="blank" data-ans="законе Гука" onclick="revealBlank(this)">___________</span>.</div>
+
+      <div class="fill-para">📖 <strong>Сила тока</strong> определяется как I = <span class="blank" data-ans="q / t" onclick="revealBlank(this)">______</span> — это отношение <span class="blank" data-ans="заряда" onclick="revealBlank(this)">_______</span> к <span class="blank" data-ans="времени" onclick="revealBlank(this)">_______</span>.</div>
+
+      <div class="fill-para">📖 <strong>Напряжение</strong> U = <span class="blank" data-ans="A / q" onclick="revealBlank(this)">______</span> — работа по переносу единичного <span class="blank" data-ans="заряда" onclick="revealBlank(this)">_______</span>. Единица: <span class="blank" data-ans="вольт (В)" onclick="revealBlank(this)">__________</span>.</div>
+
+      <div class="fill-para">📖 <strong>Мощность тока</strong> P = <span class="blank" data-ans="U · I" onclick="revealBlank(this)">______</span>. Единица: <span class="blank" data-ans="ватт (Вт)" onclick="revealBlank(this)">__________</span>.</div>
+
+      <div class="fill-para">📊 <strong>Удельная теплоёмкость</strong> — это <span class="blank" data-ans="количество теплоты" onclick="revealBlank(this)">__________________</span>, необходимое для нагрева <span class="blank" data-ans="1 кг вещества на 1°С" onclick="revealBlank(this)">___________________</span>. Единица: <span class="blank" data-ans="Дж/(кг·°С)" onclick="revealBlank(this)">____________</span>.</div>
+
+      <div class="fill-para">🔢 <strong>Единица частоты</strong> — <span class="blank" data-ans="герц (Гц)" onclick="revealBlank(this)">__________</span>. Это <span class="blank" data-ans="количество колебаний за 1 секунду" onclick="revealBlank(this)">________________________________</span>.</div>
+
+      <div class="fill-para">🔭 <strong>Диоптрия</strong> — единица <span class="blank" data-ans="оптической силы линзы" onclick="revealBlank(this)">_____________________</span>. <strong>Лупа</strong> — <span class="blank" data-ans="прибор (оптический инструмент)" onclick="revealBlank(this)">______________________________</span>, а не единица и не явление!</div>
+
+      <div class="fill-para">🌀 <strong>Электризация, испарение, конвекция, дисперсия, деформация, трение</strong> — всё это физические <span class="blank" data-ans="явления" onclick="revealBlank(this)">________</span>.</div>
+
+      <div class="fill-para">📐 <strong>Импульс тела</strong> p = m·v. Единица: <span class="blank" data-ans="кг·м/с" onclick="revealBlank(this)">________</span>. <strong>Момент силы</strong> M = F·l. Единица: <span class="blank" data-ans="Н·м" onclick="revealBlank(this)">_____</span>.</div>
+
+      <div class="fill-para">🎓 <strong>Гальванометр</strong> — прибор для измерения <span class="blank" data-ans="малой силы тока" onclick="revealBlank(this)">_______________</span>. <strong>Электрометр</strong> — для измерения <span class="blank" data-ans="электрического заряда / напряжения" onclick="revealBlank(this)">________________________________</span>.</div>
+
+    </div>
+    <button class="reveal-all-btn" onclick="revealAll()">👁️ Показать все ответы</button>
+    <button class="reset-btn" onclick="resetAll()">🔄 Сбросить</button>
+  </div>
+
+</div><!-- /container -->
+</div><!-- /tab-theory -->
+
+
+<!-- ═══════════ TAB 2: TASKS ═══════════ -->
+<div id="tab-tasks" class="tab-content">
+<div class="container">
+
+  <div class="score-badge">
+    <span>🎯</span>
+    <span>Правильных: <span id="correct-count">0</span> из <span id="total-count">0</span></span>
+  </div>
+  <div class="progress-label" id="progress-label">Прогресс: 0%</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar"></div></div>
+
+  <!-- FILTERS -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterTasks('all',this)">Все задания</button>
+    <button class="filter-btn" onclick="filterTasks('concepts',this)">🧩 Понятия</button>
+    <button class="filter-btn" onclick="filterTasks('units',this)">📊 Единицы СИ</button>
+    <button class="filter-btn" onclick="filterTasks('devices',this)">🔧 Приборы</button>
+    <button class="filter-btn" onclick="filterTasks('defs',this)">📖 Определения</button>
+  </div>
+
+  <div id="tasks-list"></div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>ОГЭ Физика · Задание 1 · Физические понятия и величины</p>
+  <p style="margin-top:6px">Автор проекта: <strong>Щербакова Надежда Юрьевна</strong> &nbsp;|&nbsp; <a href="https://vk.com/hope_sherbakova" target="_blank">ВКонтакте</a></p>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════
+function showTab(name, btn){
+  document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='tasks') initTasks();
+}
+
+// ═══════════════════════════════════════════
+//  FILL-IN-THE-BLANK
+// ═══════════════════════════════════════════
+function revealBlank(el){el.textContent=el.dataset.ans;el.classList.add('revealed');}
+function revealAll(){document.querySelectorAll('.blank').forEach(el=>{el.textContent=el.dataset.ans;el.classList.add('revealed');});}
+function resetAll(){document.querySelectorAll('.blank').forEach(el=>{el.textContent='________';el.classList.remove('revealed');});}
+
+// ═══════════════════════════════════════════
+//  TASKS DATA
+// ═══════════════════════════════════════════
+// type: 'concepts' | 'units' | 'devices' | 'defs'
+// left: [{label, text}]
+// right: [{num, text}]
+// answer: array of ints matching left order
+const TASKS = [
+// ─── ПОНЯТИЯ ───
+{id:1,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Траектория'},{n:2,t:'Скорость'},{n:3,t:'Литр'},{n:4,t:'Измерительный цилиндр (мензурка)'},{n:5,t:'Механическое движение'}],
+ answer:[2,3,4]},
+{id:2,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Гектопаскаль'},{n:3,t:'Невесомость'},{n:4,t:'Удельная теплота плавления'},{n:5,t:'Хаотичность движения молекул'}],
+ answer:[4,2,1]},
+{id:9,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Давление'},{n:2,t:'Манометр'},{n:3,t:'Невесомость'},{n:4,t:'Гектопаскаль'},{n:5,t:'Траектория'}],
+ answer:[1,4,2]},
+{id:14,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Энергия'},{n:2,t:'Кулон'},{n:3,t:'Взаимодействие зарядов'},{n:4,t:'Дозиметр'},{n:5,t:'Механическое движение'}],
+ answer:[1,2,4]},
+{id:16,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Отражение света'},{n:2,t:'Оптическая сила линзы'},{n:3,t:'Диоптрия'},{n:4,t:'Преломление света'},{n:5,t:'Микроскоп'}],
+ answer:[2,3,5]},
+{id:19,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Сила тока'},{n:2,t:'Электрическое явление'},{n:3,t:'Ватт'},{n:4,t:'Амперметр'},{n:5,t:'Траектория'}],
+ answer:[1,3,4]},
+{id:34,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Работа силы'},{n:2,t:'Электризация'},{n:3,t:'Траектория'},{n:4,t:'Манометр'},{n:5,t:'Миллиметр'}],
+ answer:[1,5,4]},
+{id:35,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Конвекция'},{n:2,t:'Траектория'},{n:3,t:'Давление'},{n:4,t:'Килограмм'},{n:5,t:'Линейка'}],
+ answer:[3,4,5]},
+{id:36,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Удельная теплоёмкость'},{n:2,t:'Конвекция'},{n:3,t:'Барометр'},{n:4,t:'Механическое движение'},{n:5,t:'Градус Цельсия'}],
+ answer:[1,5,3]},
+{id:39,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Ток'},{n:2,t:'Ампер'},{n:3,t:'Гальванометр'},{n:4,t:'Деформация'},{n:5,t:'Траектория'}],
+ answer:[1,2,3]},
+{id:40,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Конвекция'},{n:2,t:'Мощность'},{n:3,t:'Траектория'},{n:4,t:'Секунда'},{n:5,t:'Лупа'}],
+ answer:[2,4,5]},
+{id:44,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Конвекция'},{n:2,t:'Давление'},{n:3,t:'Испарение'},{n:4,t:'Психрометр'},{n:5,t:'Миллиметр'}],
+ answer:[2,5,4]},
+{id:47,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Электризация'},{n:2,t:'Дисперсия'},{n:3,t:'Длина волны'},{n:4,t:'Герц'},{n:5,t:'Призма'}],
+ answer:[3,4,5]},
+{id:48,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Тяготение'},{n:2,t:'Механическое движение'},{n:3,t:'Масса'},{n:4,t:'Ньютон'},{n:5,t:'Весы'}],
+ answer:[3,4,5]},
+{id:53,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Мощность излучения'},{n:2,t:'Дозиметр'},{n:3,t:'Конвекция'},{n:4,t:'Тяготение'},{n:5,t:'Джоуль'}],
+ answer:[1,5,2]},
+{id:62,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Трение'},{n:2,t:'Электризация'},{n:3,t:'Объём'},{n:4,t:'Миллиметр'},{n:5,t:'Динамометр'}],
+ answer:[3,4,5]},
+{id:69,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Секундомер'},{n:2,t:'Механическое движение'},{n:3,t:'Ускорение'},{n:4,t:'Минута'},{n:5,t:'Тяготение'}],
+ answer:[3,4,1]},
+{id:78,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Физическое явление'}],
+ right:[{n:1,t:'Нанометр'},{n:2,t:'Конвекция'},{n:3,t:'Взаимодействие тел'},{n:4,t:'Энергия'},{n:5,t:'Испарение'}],
+ answer:[4,1,2]},
+{id:79,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Прибор для измерения физической величины'}],
+ right:[{n:1,t:'Электризация'},{n:2,t:'Заряд'},{n:3,t:'Тяготение'},{n:4,t:'Кулон'},{n:5,t:'Электроскоп'}],
+ answer:[2,4,5]},
+{id:86,type:'concepts',
+ left:[{l:'А',t:'Физическое явление'},{l:'Б',t:'Физическая величина'},{l:'В',t:'Единица физической величины'}],
+ right:[{n:1,t:'Скорость'},{n:2,t:'Деформация'},{n:3,t:'Сила трения'},{n:4,t:'Ньютон'},{n:5,t:'Тяготение'}],
+ answer:[2,3,4]},
+{id:88,type:'concepts',
+ left:[{l:'А',t:'Физическое явление'},{l:'Б',t:'Физическая величина'},{l:'В',t:'Единица физической величины'}],
+ right:[{n:1,t:'Отражение света'},{n:2,t:'Масса'},{n:3,t:'Ньютон'},{n:4,t:'Дисперсия'},{n:5,t:'Оптическая сила'}],
+ answer:[4,5,3]},
+{id:92,type:'concepts',
+ left:[{l:'А',t:'Физическое явление'},{l:'Б',t:'Физическая величина'},{l:'В',t:'Единица физической величины'}],
+ right:[{n:1,t:'Масса'},{n:2,t:'Тяготение'},{n:3,t:'Кулон'},{n:4,t:'Длина волны'},{n:5,t:'Герц'}],
+ answer:[2,4,5]},
+{id:105,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Физическое явление'}],
+ right:[{n:1,t:'Количество теплоты'},{n:2,t:'Испарение'},{n:3,t:'Трение'},{n:4,t:'Джоуль'},{n:5,t:'Конвекция'}],
+ answer:[1,4,2]},
+{id:106,type:'concepts',
+ left:[{l:'А',t:'Физическое явление'},{l:'Б',t:'Физическая величина'},{l:'В',t:'Единица физической величины'}],
+ right:[{n:1,t:'Масса'},{n:2,t:'Деформация'},{n:3,t:'Конвекция'},{n:4,t:'Сила тяжести'},{n:5,t:'Джоуль'}],
+ answer:[2,4,5]},
+{id:110,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Физическое явление'}],
+ right:[{n:1,t:'Электризация'},{n:2,t:'Скорость'},{n:3,t:'Кулон'},{n:4,t:'Напряжение'},{n:5,t:'Миллиампер'}],
+ answer:[4,5,1]},
+{id:113,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Физическое явление'}],
+ right:[{n:1,t:'Трение'},{n:2,t:'Перемещение'},{n:3,t:'Механическое движение'},{n:4,t:'Километр'},{n:5,t:'Тяготение'}],
+ answer:[2,4,3]},
+{id:120,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Физическое явление'}],
+ right:[{n:1,t:'Нанометр'},{n:2,t:'Конвекция'},{n:3,t:'Внутренняя энергия'},{n:4,t:'Взаимодействие молекул'},{n:5,t:'Джоуль'}],
+ answer:[3,1,4]},
+{id:122,type:'concepts',
+ left:[{l:'А',t:'Физическая величина'},{l:'Б',t:'Единица физической величины'},{l:'В',t:'Физическое явление'}],
+ right:[{n:1,t:'Дисперсия'},{n:2,t:'Фокусное расстояние'},{n:3,t:'Тяготение'},{n:4,t:'Метр'},{n:5,t:'Отражение света'}],
+ answer:[2,4,5]},
+
+// ─── ЕДИНИЦЫ СИ ───
+{id:3,type:'units',
+ left:[{l:'А',t:'Количество теплоты'},{l:'Б',t:'Мощность'},{l:'В',t:'Удельная теплота сгорания'}],
+ right:[{n:1,t:'Дж'},{n:2,t:'Дж/кг'},{n:3,t:'Дж/(кг·°С)'},{n:4,t:'Вт'},{n:5,t:'Н·м'}],
+ answer:[1,4,2]},
+{id:5,type:'units',
+ left:[{l:'А',t:'Скорость'},{l:'Б',t:'Сила'},{l:'В',t:'Масса'}],
+ right:[{n:1,t:'кг'},{n:2,t:'Н'},{n:3,t:'Дж'},{n:4,t:'Вт'},{n:5,t:'м/с'}],
+ answer:[5,2,1]},
+{id:15,type:'units',
+ left:[{l:'А',t:'Сила тока'},{l:'Б',t:'Мощность (электрическая)'},{l:'В',t:'Сопротивление'}],
+ right:[{n:1,t:'Вт'},{n:2,t:'Ом'},{n:3,t:'А'},{n:4,t:'В'},{n:5,t:'Кл'}],
+ answer:[3,1,2]},
+{id:18,type:'units',
+ left:[{l:'А',t:'Внутренняя энергия'},{l:'Б',t:'Удельная теплота плавления'},{l:'В',t:'Удельная теплоёмкость'}],
+ right:[{n:1,t:'Дж'},{n:2,t:'Дж/кг'},{n:3,t:'Дж/(кг·°С)'},{n:4,t:'Вт'},{n:5,t:'К'}],
+ answer:[1,2,3]},
+{id:20,type:'units',
+ left:[{l:'А',t:'Атмосферное давление'},{l:'Б',t:'Объём'},{l:'В',t:'Масса'}],
+ right:[{n:1,t:'кг'},{n:2,t:'Вт'},{n:3,t:'м³'},{n:4,t:'кг/м³'},{n:5,t:'Па'}],
+ answer:[5,3,1]},
+{id:21,type:'units',
+ left:[{l:'А',t:'Сила'},{l:'Б',t:'Плечо силы'},{l:'В',t:'Момент силы'}],
+ right:[{n:1,t:'Н·м'},{n:2,t:'Н'},{n:3,t:'Дж'},{n:4,t:'м'},{n:5,t:'кг·м/с'}],
+ answer:[2,4,1]},
+{id:22,type:'units',
+ left:[{l:'А',t:'Напряжение (электрическое)'},{l:'Б',t:'Электрический заряд'},{l:'В',t:'Работа тока'}],
+ right:[{n:1,t:'Дж'},{n:2,t:'Кл'},{n:3,t:'А'},{n:4,t:'Ом'},{n:5,t:'В'}],
+ answer:[5,2,1]},
+{id:23,type:'units',
+ left:[{l:'А',t:'Удельная теплота сгорания'},{l:'Б',t:'Внутренняя энергия'},{l:'В',t:'Удельная теплоёмкость'}],
+ right:[{n:1,t:'Дж/(кг·°С)'},{n:2,t:'Дж/кг'},{n:3,t:'Дж'},{n:4,t:'К'},{n:5,t:'Вт'}],
+ answer:[2,3,1]},
+{id:25,type:'units',
+ left:[{l:'А',t:'Сила'},{l:'Б',t:'Сила тока'},{l:'В',t:'Мощность тока'}],
+ right:[{n:1,t:'Н'},{n:2,t:'А'},{n:3,t:'Вт'},{n:4,t:'Ом'},{n:5,t:'Дж'}],
+ answer:[1,2,3]},
+{id:27,type:'units',
+ left:[{l:'А',t:'Импульс тела'},{l:'Б',t:'Мощность'},{l:'В',t:'Работа'}],
+ right:[{n:1,t:'Дж'},{n:2,t:'Н'},{n:3,t:'Вт'},{n:4,t:'Н·м'},{n:5,t:'кг·м/с'}],
+ answer:[5,3,1]},
+{id:29,type:'units',
+ left:[{l:'А',t:'Работа тока'},{l:'Б',t:'Мощность тока'},{l:'В',t:'Сила тока'}],
+ right:[{n:1,t:'Дж'},{n:2,t:'А'},{n:3,t:'Вт'},{n:4,t:'Ом'},{n:5,t:'В'}],
+ answer:[1,3,2]},
+{id:33,type:'units',
+ left:[{l:'А',t:'Сила'},{l:'Б',t:'Момент силы'},{l:'В',t:'Работа силы'}],
+ right:[{n:1,t:'Дж'},{n:2,t:'Н'},{n:3,t:'Н·м'},{n:4,t:'кг'},{n:5,t:'Па'}],
+ answer:[2,3,1]},
+{id:37,type:'units',
+ left:[{l:'А',t:'Сила тока'},{l:'Б',t:'Сопротивление'},{l:'В',t:'Электрический заряд'}],
+ right:[{n:1,t:'Кл'},{n:2,t:'В'},{n:3,t:'А'},{n:4,t:'Вт'},{n:5,t:'Ом'}],
+ answer:[3,5,1]},
+{id:41,type:'units',
+ left:[{l:'А',t:'Сила'},{l:'Б',t:'Работа'},{l:'В',t:'Мощность'}],
+ right:[{n:1,t:'Дж'},{n:2,t:'Вт'},{n:3,t:'Н'},{n:4,t:'Па'},{n:5,t:'А'}],
+ answer:[3,1,2]},
+{id:52,type:'units',
+ left:[{l:'А',t:'Напряжение'},{l:'Б',t:'Сопротивление'},{l:'В',t:'Электрический заряд'}],
+ right:[{n:1,t:'Кл'},{n:2,t:'А'},{n:3,t:'Н'},{n:4,t:'Ом'},{n:5,t:'В'}],
+ answer:[5,4,1]},
+{id:54,type:'units',
+ left:[{l:'А',t:'Напряжение'},{l:'Б',t:'Мощность тока'},{l:'В',t:'Электрический заряд'}],
+ right:[{n:1,t:'Кл'},{n:2,t:'А'},{n:3,t:'В'},{n:4,t:'Вт'},{n:5,t:'Ом'}],
+ answer:[3,4,1]},
+{id:60,type:'units',
+ left:[{l:'А',t:'Длина волны'},{l:'Б',t:'Частота'},{l:'В',t:'Период'}],
+ right:[{n:1,t:'с'},{n:2,t:'Гц'},{n:3,t:'м'},{n:4,t:'Дж'},{n:5,t:'нм'}],
+ answer:[3,2,1]},
+{id:61,type:'units',
+ left:[{l:'А',t:'Удельное сопротивление'},{l:'Б',t:'Удельная теплоёмкость'},{l:'В',t:'Удельная теплота конденсации'}],
+ right:[{n:1,t:'Дж/кг'},{n:2,t:'Ом·м'},{n:3,t:'Дж/(кг·°С)'},{n:4,t:'Н/м'},{n:5,t:'Вт'}],
+ answer:[2,3,1]},
+{id:66,type:'units',
+ left:[{l:'А',t:'Напряжение'},{l:'Б',t:'Сопротивление'},{l:'В',t:'Электрический заряд'}],
+ right:[{n:1,t:'А'},{n:2,t:'Кл'},{n:3,t:'Дж'},{n:4,t:'Ом'},{n:5,t:'В'}],
+ answer:[5,4,2]},
+{id:68,type:'units',
+ left:[{l:'А',t:'Жёсткость (коэф. упругости)'},{l:'Б',t:'Момент силы'},{l:'В',t:'Вес тела'}],
+ right:[{n:1,t:'Па'},{n:2,t:'Дж'},{n:3,t:'Н'},{n:4,t:'Н/м'},{n:5,t:'Н·м'}],
+ answer:[4,5,3]},
+
+// ─── ПРИБОРЫ ───
+{id:26,type:'devices',
+ left:[{l:'А',t:'Масса тела'},{l:'Б',t:'Сила упругости (тяжести)'}],
+ right:[{n:1,t:'Секундомер'},{n:2,t:'Весы'},{n:3,t:'Динамометр'},{n:4,t:'Барометр'}],
+ answer:[2,3]},
+{id:30,type:'devices',
+ left:[{l:'А',t:'Давление газа'},{l:'Б',t:'Температура тела'}],
+ right:[{n:1,t:'Манометр'},{n:2,t:'Психрометр'},{n:3,t:'Термометр'},{n:4,t:'Барометр'}],
+ answer:[1,3]},
+{id:73,type:'devices',
+ left:[{l:'А',t:'Масса тела'},{l:'Б',t:'Относительная влажность воздуха'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Психрометр'},{n:3,t:'Весы'},{n:4,t:'Динамометр'}],
+ answer:[3,2]},
+{id:75,type:'devices',
+ left:[{l:'А',t:'Температура жидкости'},{l:'Б',t:'Объём жидкости'}],
+ right:[{n:1,t:'Динамометр'},{n:2,t:'Термометр'},{n:3,t:'Мензурка'},{n:4,t:'Барометр'}],
+ answer:[2,3]},
+{id:76,type:'devices',
+ left:[{l:'А',t:'Электрический заряд'},{l:'Б',t:'Электрическое напряжение'}],
+ right:[{n:1,t:'Амперметр'},{n:2,t:'Термометр'},{n:3,t:'Вольтметр'},{n:4,t:'Электрометр'}],
+ answer:[4,3]},
+{id:77,type:'devices',
+ left:[{l:'А',t:'Атмосферное давление'},{l:'Б',t:'Температура воздуха'}],
+ right:[{n:1,t:'Психрометр'},{n:2,t:'Термометр'},{n:3,t:'Мензурка'},{n:4,t:'Барометр'}],
+ answer:[4,2]},
+{id:80,type:'devices',
+ left:[{l:'А',t:'Температура воздуха'},{l:'Б',t:'Влажность воздуха'}],
+ right:[{n:1,t:'Психрометр'},{n:2,t:'Барометр'},{n:3,t:'Динамометр'},{n:4,t:'Термометр'}],
+ answer:[4,1]},
+{id:81,type:'devices',
+ left:[{l:'А',t:'Электрический заряд'},{l:'Б',t:'Мощность электрического тока'}],
+ right:[{n:1,t:'Амперметр'},{n:2,t:'Электрометр'},{n:3,t:'Ваттметр'},{n:4,t:'Термометр'}],
+ answer:[2,3]},
+{id:84,type:'devices',
+ left:[{l:'А',t:'Масса тела'},{l:'Б',t:'Относительная влажность'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Мензурка'},{n:3,t:'Психрометр'},{n:4,t:'Весы'}],
+ answer:[4,3]},
+{id:85,type:'devices',
+ left:[{l:'А',t:'Мощность электрического тока'},{l:'Б',t:'Сила тока'}],
+ right:[{n:1,t:'Амперметр'},{n:2,t:'Динамометр'},{n:3,t:'Ваттметр'},{n:4,t:'Вольтметр'}],
+ answer:[3,1]},
+{id:87,type:'devices',
+ left:[{l:'А',t:'Доза ионизирующего излучения'},{l:'Б',t:'Длина световой волны'}],
+ right:[{n:1,t:'Спектрограф'},{n:2,t:'Дозиметр'},{n:3,t:'Барометр'},{n:4,t:'Термометр'}],
+ answer:[2,1]},
+{id:89,type:'devices',
+ left:[{l:'А',t:'Электрическое напряжение'},{l:'Б',t:'Электрическое сопротивление'}],
+ right:[{n:1,t:'Амперметр'},{n:2,t:'Термометр'},{n:3,t:'Вольтметр'},{n:4,t:'Омметр'}],
+ answer:[3,4]},
+{id:90,type:'devices',
+ left:[{l:'А',t:'Ускорение тела'},{l:'Б',t:'Сила (тяжести, тяги)'}],
+ right:[{n:1,t:'Секундомер'},{n:2,t:'Барометр'},{n:3,t:'Динамометр'},{n:4,t:'Акселерометр'}],
+ answer:[4,3]},
+{id:91,type:'devices',
+ left:[{l:'А',t:'Сила (тяги, упругости)'},{l:'Б',t:'Промежуток времени'}],
+ right:[{n:1,t:'Линейка'},{n:2,t:'Барометр'},{n:3,t:'Секундомер'},{n:4,t:'Динамометр'}],
+ answer:[4,3]},
+{id:93,type:'devices',
+ left:[{l:'А',t:'Скорость тела'},{l:'Б',t:'Ускорение тела'}],
+ right:[{n:1,t:'Динамометр'},{n:2,t:'Барометр'},{n:3,t:'Секундомер + линейка'},{n:4,t:'Акселерометр'}],
+ answer:[3,4]},
+{id:94,type:'devices',
+ left:[{l:'А',t:'Относительная влажность'},{l:'Б',t:'Атмосферное давление'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Термометр'},{n:3,t:'Психрометр'},{n:4,t:'Мензурка'}],
+ answer:[3,1]},
+{id:97,type:'devices',
+ left:[{l:'А',t:'Электрический заряд'},{l:'Б',t:'Сила тока'}],
+ right:[{n:1,t:'Термометр'},{n:2,t:'Электрометр'},{n:3,t:'Амперметр'},{n:4,t:'Барометр'}],
+ answer:[2,3]},
+{id:98,type:'devices',
+ left:[{l:'А',t:'Сила тока'},{l:'Б',t:'Электрическое напряжение'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Вольтметр'},{n:3,t:'Амперметр'},{n:4,t:'Электрометр'}],
+ answer:[3,2]},
+{id:99,type:'devices',
+ left:[{l:'А',t:'Сила трения'},{l:'Б',t:'Атмосферное давление'}],
+ right:[{n:1,t:'Динамометр'},{n:2,t:'Барометр'},{n:3,t:'Весы'},{n:4,t:'Мензурка'}],
+ answer:[1,2]},
+{id:100,type:'devices',
+ left:[{l:'А',t:'Плотность жидкости'},{l:'Б',t:'Объём жидкости'}],
+ right:[{n:1,t:'Мензурка'},{n:2,t:'Барометр'},{n:3,t:'Весы + мензурка'},{n:4,t:'Ареометр'}],
+ answer:[4,1]},
+{id:102,type:'devices',
+ left:[{l:'А',t:'Скорость тела'},{l:'Б',t:'Сила'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Динамометр'},{n:3,t:'Спидометр'},{n:4,t:'Весы'}],
+ answer:[3,2]},
+{id:104,type:'devices',
+ left:[{l:'А',t:'Температура тела'},{l:'Б',t:'Объём тела / жидкости'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Психрометр'},{n:3,t:'Термометр'},{n:4,t:'Мензурка'}],
+ answer:[3,4]},
+{id:107,type:'devices',
+ left:[{l:'А',t:'Электрический заряд'},{l:'Б',t:'Электрическое сопротивление'}],
+ right:[{n:1,t:'Амперметр'},{n:2,t:'Электрометр'},{n:3,t:'Термометр'},{n:4,t:'Омметр'}],
+ answer:[2,4]},
+{id:108,type:'devices',
+ left:[{l:'А',t:'Плотность вещества'},{l:'Б',t:'Температура'}],
+ right:[{n:1,t:'Мензурка'},{n:2,t:'Психрометр'},{n:3,t:'Термометр'},{n:4,t:'Ареометр'}],
+ answer:[4,3]},
+{id:109,type:'devices',
+ left:[{l:'А',t:'Атмосферное давление'},{l:'Б',t:'Гидростатическое давление'}],
+ right:[{n:1,t:'Манометр'},{n:2,t:'Барометр'},{n:3,t:'Психрометр'},{n:4,t:'Динамометр'}],
+ answer:[2,1]},
+{id:112,type:'devices',
+ left:[{l:'А',t:'Температура воздуха'},{l:'Б',t:'Атмосферное давление'}],
+ right:[{n:1,t:'Психрометр'},{n:2,t:'Барометр'},{n:3,t:'Термометр'},{n:4,t:'Динамометр'}],
+ answer:[3,2]},
+{id:114,type:'devices',
+ left:[{l:'А',t:'Разность давлений газов'},{l:'Б',t:'Относительная влажность воздуха'}],
+ right:[{n:1,t:'Манометр'},{n:2,t:'Барометр'},{n:3,t:'Психрометр'},{n:4,t:'Термометр'}],
+ answer:[1,3]},
+{id:115,type:'devices',
+ left:[{l:'А',t:'Объём тела'},{l:'Б',t:'Плотность жидкости'}],
+ right:[{n:1,t:'Барометр'},{n:2,t:'Мензурка'},{n:3,t:'Динамометр'},{n:4,t:'Ареометр'}],
+ answer:[2,4]},
+{id:118,type:'devices',
+ left:[{l:'А',t:'Частота (длина волны) света'},{l:'Б',t:'Энергия частицы (кванта)'}],
+ right:[{n:1,t:'Спектрограф'},{n:2,t:'Дозиметр'},{n:3,t:'Сцинтилляционный счётчик'},{n:4,t:'Термометр'}],
+ answer:[1,3]},
+
+// ─── ОПРЕДЕЛЕНИЯ ───
+{id:56,type:'defs',
+ left:[{l:'А',t:'Перемещение'},{l:'Б',t:'Ускорение'},{l:'В',t:'Скорость'}],
+ right:[{n:1,t:'Изменение скорости тела за единицу времени: a = Δv/t'},{n:2,t:'Путь, пройденный телом за всё время движения'},{n:3,t:'Расстояние, пройденное за единицу времени: v = s/t'},{n:4,t:'Вектор, направленный из начальной точки в конечную'},{n:5,t:'Сила, действующая на единицу площади'}],
+ answer:[4,1,3]},
+{id:64,type:'defs',
+ left:[{l:'А',t:'Траектория'},{l:'Б',t:'Масса тела'},{l:'В',t:'Перемещение'}],
+ right:[{n:1,t:'Линия, вдоль которой движется тело'},{n:2,t:'Вектор из начального положения в конечное'},{n:3,t:'Мера инертности тела: F = ma'},{n:4,t:'Изменение скорости за время: a = Δv/t'},{n:5,t:'Расстояние от точки до оси вращения'}],
+ answer:[1,3,2]},
+{id:71,type:'defs',
+ left:[{l:'А',t:'Кинетическая энергия'},{l:'Б',t:'Относительная влажность'},{l:'В',t:'Внутренняя энергия'}],
+ right:[{n:1,t:'Энергия тела, обусловленная его движением: Eк = mv²/2'},{n:2,t:'Давление газа на единицу объёма'},{n:3,t:'Сумма кинетических и потенциальных энергий всех молекул тела'},{n:4,t:'Работа по переносу единичного заряда'},{n:5,t:'Отношение плотности водяного пара к плотности насыщенного пара: φ = ρ/ρ₀'}],
+ answer:[1,5,3]},
+{id:72,type:'defs',
+ left:[{l:'А',t:'Плотность вещества'},{l:'Б',t:'Жёсткость пружины'},{l:'В',t:'Сила трения скольжения'}],
+ right:[{n:1,t:'Сила, направленная вдоль поверхности, препятствующая скольжению: F = μN'},{n:2,t:'Сила давления, действующая на единицу площади'},{n:3,t:'Отношение силы упругости к деформации: k = F/x'},{n:4,t:'Масса единицы объёма: ρ = m/V'},{n:5,t:'Работа за единицу времени: P = A/t'}],
+ answer:[4,3,1]},
+{id:74,type:'defs',
+ left:[{l:'А',t:'Количество теплоты'},{l:'Б',t:'Удельная теплоёмкость'},{l:'В',t:'Удельная теплота плавления'}],
+ right:[{n:1,t:'Количество теплоты для нагрева 1 кг вещества на 1°С: c = Q/(mΔt)'},{n:2,t:'Количество теплоты при полном плавлении 1 кг вещества: λ = Q/m'},{n:3,t:'Скорость изменения положения тела'},{n:4,t:'Энергия, переданная или полученная телом при теплопередаче'},{n:5,t:'Произведение массы на скорость: p = mv'}],
+ answer:[4,1,2]},
+{id:82,type:'defs',
+ left:[{l:'А',t:'Кинетическая энергия'},{l:'Б',t:'Масса'},{l:'В',t:'Скорость'}],
+ right:[{n:1,t:'Мера инертности тела (не зависит от местонахождения)'},{n:2,t:'Отношение перемещения ко времени: v = s/t'},{n:3,t:'Изменение скорости за время: a = Δv/t'},{n:4,t:'Энергия движущегося тела: Eк = mv²/2'},{n:5,t:'Работа по перемещению заряда'}],
+ answer:[4,1,2]},
+{id:83,type:'defs',
+ left:[{l:'А',t:'Удельная теплота сгорания'},{l:'Б',t:'Удельная теплоёмкость'},{l:'В',t:'Удельная теплота плавления'}],
+ right:[{n:1,t:'Теплота при плавлении 1 кг без изменения температуры'},{n:2,t:'Теплота при нагреве 1 кг на 1°С: c = Q/(mΔt)'},{n:3,t:'Давление газа на стенку'},{n:4,t:'Теплота при полном сгорании 1 кг топлива'},{n:5,t:'Работа по перемещению заряда'}],
+ answer:[4,2,1]},
+{id:96,type:'defs',
+ left:[{l:'А',t:'Сила тока (I = q/t)'},{l:'Б',t:'Напряжение (U = A/q)'},{l:'В',t:'Электрический заряд'}],
+ right:[{n:1,t:'Скалярная физическая величина; единица — кулон (Кл)'},{n:2,t:'Работа по перемещению единичного заряда; единица — вольт (В)'},{n:3,t:'Заряд, прошедший через сечение за 1 с; единица — ампер (А)'},{n:4,t:'Мощность тока; единица — ватт (Вт)'},{n:5,t:'Сила, действующая на заряд в поле'}],
+ answer:[3,2,1]},
+{id:103,type:'defs',
+ left:[{l:'А',t:'Скорость'},{l:'Б',t:'Ускорение'},{l:'В',t:'Масса'}],
+ right:[{n:1,t:'Мера инертности; не зависит от положения в пространстве'},{n:2,t:'Изменение скорости за единицу времени: a = Δv/t'},{n:3,t:'Сила упругости на единицу деформации'},{n:4,t:'Путь за единицу времени: v = s/t'},{n:5,t:'Момент силы'}],
+ answer:[4,2,1]},
+{id:111,type:'defs',
+ left:[{l:'А',t:'Сила тока'},{l:'Б',t:'Напряжение'},{l:'В',t:'Электрический заряд'}],
+ right:[{n:1,t:'Скалярная величина; единица — кулон'},{n:2,t:'Изменение скорости за 1 с'},{n:3,t:'Работа поля при переносе ед. заряда: U = A/q'},{n:4,t:'Заряд, проходящий через сечение за 1 с: I = q/t'},{n:5,t:'Масса ед. объёма'}],
+ answer:[4,3,1]},
+{id:117,type:'defs',
+ left:[{l:'А',t:'Сила'},{l:'Б',t:'Ускорение'},{l:'В',t:'Масса'}],
+ right:[{n:1,t:'Мера инертности тела'},{n:2,t:'Количество теплоты'},{n:3,t:'Векторная величина, изменяющая скорость или форму тела: F = ma'},{n:4,t:'Отношение Δv к t: a = Δv/t'},{n:5,t:'Работа за единицу времени'}],
+ answer:[3,4,1]},
+{id:119,type:'defs',
+ left:[{l:'А',t:'Сила тока (I = q/t)'},{l:'Б',t:'Сопротивление (R = ρl/S)'},{l:'В',t:'Удельное сопротивление'}],
+ right:[{n:1,t:'Единица — Ом; зависит от материала, длины и сечения'},{n:2,t:'Заряд, проходящий через сечение проводника за 1 с'},{n:3,t:'Работа по перемещению ед. заряда'},{n:4,t:'Единица — Ом·м; характеристика материала'},{n:5,t:'Количество теплоты за 1 с'}],
+ answer:[2,1,4]},
+{id:121,type:'defs',
+ left:[{l:'А',t:'Количество теплоты'},{l:'Б',t:'Удельная теплоёмкость'},{l:'В',t:'Удельная теплота плавления'}],
+ right:[{n:1,t:'Теплота при нагревании 1 кг вещества на 1°С'},{n:2,t:'Теплота, отданная/полученная телом при теплообмене: Q = cmΔt'},{n:3,t:'Скорость изменения температуры'},{n:4,t:'Теплота при плавлении 1 кг без смены температуры'},{n:5,t:'Произведение массы на скорость'}],
+ answer:[2,1,4]},
+];
+
+// ═══════════════════════════════════════════
+//  RENDER TASKS
+// ═══════════════════════════════════════════
+let inited = false;
+let userAnswers = {};
+let checked = {};
+let currentFilter = 'all';
+
+function initTasks(){
+  if(inited) return;
+  inited = true;
+  document.getElementById('total-count').textContent = TASKS.length;
+  renderFiltered();
+}
+
+function filterTasks(type, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = type;
+  renderFiltered();
+}
+
+function renderFiltered(){
+  const list = document.getElementById('tasks-list');
+  const filtered = currentFilter==='all' ? TASKS : TASKS.filter(t=>t.type===currentFilter);
+  list.innerHTML = filtered.length ? filtered.map(t=>buildTaskHTML(t)).join('') : '<div class="no-tasks">Нет заданий в этой категории</div>';
+  // restore state
+  filtered.forEach(t=>{
+    t.left.forEach((item,i)=>{
+      const inp = document.getElementById(`inp-${t.id}-${item.l}`);
+      if(!inp) return;
+      if(userAnswers[t.id] && userAnswers[t.id][item.l]) inp.value = userAnswers[t.id][item.l];
+      if(checked[t.id]!==undefined){
+        const correctVal = t.answer[i];
+        const userVal = userAnswers[t.id] && userAnswers[t.id][item.l];
+        inp.classList.remove('correct-input','incorrect-input');
+        if(userVal) inp.classList.add(userVal===correctVal?'correct-input':'incorrect-input');
+        const btn = document.querySelector(`#task-${t.id} .check-btn`);
+        if(btn) btn.disabled = true;
+        const fb = document.getElementById(`fb-${t.id}`);
+        if(fb) fb.classList.add('show');
+      }
+    });
+  });
+}
+
+function typeLabel(type){
+  return {concepts:'🧩 Физические понятия',units:'📊 Единицы СИ',devices:'🔧 Величины и приборы',defs:'📖 Определения'}[type]||type;
+}
+
+function buildTaskHTML(task){
+  let devRows = task.left.map(d=>`<tr><td><span class="match-label">${d.l})</span> ${d.t}</td></tr>`).join('');
+  let phenRows = task.right.map(p=>`<tr><td><span class="match-label">${p.n})</span> ${p.t}</td></tr>`).join('');
+  let inputs = task.left.map(d=>`
+    <div class="answer-input-group">
+      <span>${d.l}</span>
+      <input class="answer-input" type="number" min="1" max="5" id="inp-${task.id}-${d.l}"
+        placeholder="?" onchange="saveAnswer(${task.id},'${d.l}',+this.value)"
+        oninput="saveAnswer(${task.id},'${d.l}',+this.value)">
+    </div>`).join('');
+  return `
+  <div class="task-card" id="task-${task.id}">
+    <div>
+      <span class="task-num">ЗАДАНИЕ ${task.id}</span>
+      <span class="task-type-badge">${typeLabel(task.type)}</span>
+    </div>
+    <p class="task-instruction">Установите соответствие между физическими понятиями (левый столбец) и их примерами/характеристиками (правый столбец). Запишите цифры под буквами.</p>
+    <table class="match-table">
+      <thead><tr><th>${task.type==='defs'?'ФИЗИЧЕСКИЕ ВЕЛИЧИНЫ':'ФИЗИЧЕСКИЕ ПОНЯТИЯ / ВЕЛИЧИНЫ'}</th><th>${task.type==='units'?'ЕДИНИЦЫ СИ':task.type==='devices'?'ПРИБОРЫ ДЛЯ ИЗМЕРЕНИЯ':task.type==='defs'?'ОПРЕДЕЛЕНИЯ / ФОРМУЛЫ':'ПРИМЕРЫ'}</th></tr></thead>
+      <tbody><tr>
+        <td><table style="width:100%;border-collapse:collapse">${devRows}</table></td>
+        <td><table style="width:100%;border-collapse:collapse">${phenRows}</table></td>
+      </tr></tbody>
+    </table>
+    <div class="answer-section">
+      <div class="answer-label">Ответ:</div>
+      <div class="answer-inputs">${inputs}</div>
+      <button class="check-btn" onclick="checkTask(${task.id})">✔️ Проверить</button>
+    </div>
+    <div class="feedback" id="fb-${task.id}"></div>
+  </div>`;
+}
+
+function saveAnswer(taskId, letter, val){
+  if(!userAnswers[taskId]) userAnswers[taskId]={};
+  userAnswers[taskId][letter] = val;
+}
+
+function checkTask(taskId){
+  const task = TASKS.find(t=>t.id===taskId);
+  if(!userAnswers[taskId]) userAnswers[taskId]={};
+  let allOk = true, anyEmpty = false;
+  task.left.forEach((d,i)=>{
+    const inp = document.getElementById(`inp-${taskId}-${d.l}`);
+    const uv = userAnswers[taskId][d.l];
+    if(!uv || uv===0){ anyEmpty=true; return; }
+    inp.classList.remove('correct-input','incorrect-input');
+    if(uv===task.answer[i]) inp.classList.add('correct-input');
+    else { inp.classList.add('incorrect-input'); allOk=false; }
+  });
+  if(anyEmpty){ showFb(taskId,false,'⚠️ Заполните все поля!'); return; }
+  const card = document.getElementById(`task-${taskId}`);
+  const fb = document.getElementById(`fb-${taskId}`);
+  if(allOk){
+    card.classList.add('correct'); card.classList.remove('incorrect');
+    fb.textContent='✅ Верно! Отлично!'; fb.className='feedback show ok';
+  } else {
+    card.classList.add('incorrect'); card.classList.remove('correct');
+    const ans = task.left.map((d,i)=>`${d.l} = ${task.answer[i]}`).join(', ');
+    fb.textContent=`❌ Есть ошибки. Правильный ответ: ${ans}`; fb.className='feedback show fail';
+  }
+  checked[taskId]=allOk;
+  document.querySelector(`#task-${taskId} .check-btn`).disabled=true;
+  updateScore();
+}
+
+function showFb(id,ok,msg){
+  const fb=document.getElementById(`fb-${id}`);
+  fb.textContent=msg; fb.className=`feedback show ${ok?'ok':'fail'}`;
+}
+
+function updateScore(){
+  const c = Object.values(checked).filter(Boolean).length;
+  const a = Object.keys(checked).length;
+  document.getElementById('correct-count').textContent=c;
+  const pct=Math.round(a/TASKS.length*100);
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=`Прогресс: ${pct}%`;
+}
+</script>
+</body>
+</html>
